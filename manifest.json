@@ -1,0 +1,27 @@
+{
+    "version":  "1.0.0",
+    "published":  "2026-12-13",
+    "notes":  "",
+    "files":  [
+                  {
+                      "name":  "Job Finder.ps1",
+                      "sha256":  "540c31175caf0844d627f6908c86e1286646723049f141a3b988d0ffb48d1543"
+                  },
+                  {
+                      "name":  "Launch.ps1",
+                      "sha256":  "1d606869304f45eb8cbb07b887fe3d9055cd84dedba819e7638388d0bea63f38"
+                  },
+                  {
+                      "name":  "Uninstall.ps1",
+                      "sha256":  "61e3aab41ed0ecbf5e2cf8cdccea38816dee63f9a3082b6e7568744067f3ac0c"
+                  },
+                  {
+                      "name":  "READ ME.txt",
+                      "sha256":  "6814546d60a8dc00764bdb39b7b07f42760cac469ddf6dd6a678b3fce58e7bd2"
+                  },
+                  {
+                      "name":  "JobFinder.ico",
+                      "sha256":  "2d9f4b09be66bc139c8a08609ea1c03e5544d8297284e971e6b88ec1bcb5f1a9"
+                  }
+              ]
+}
