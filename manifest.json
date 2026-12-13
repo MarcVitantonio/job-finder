@@ -1,7 +1,7 @@
 {
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "published":  "2026-12-13",
-    "notes":  "",
+    "notes":  "New installer",
     "files":  [
                   {
                       "name":  "Job Finder.ps1",
@@ -9,7 +9,7 @@
                   },
                   {
                       "name":  "Launch.ps1",
-                      "sha256":  "1d606869304f45eb8cbb07b887fe3d9055cd84dedba819e7638388d0bea63f38"
+                      "sha256":  "a0554eb93a037dc557ad3c6c37389fa576db8e97565d0dc2533033a387147ec8"
                   },
                   {
                       "name":  "Uninstall.ps1",

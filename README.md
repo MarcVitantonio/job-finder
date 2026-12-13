@@ -5,12 +5,9 @@ insurance, banking) using keyword groups you manage in the app.
 
 ## Install
 
-Download **[Install Job Finder.cmd](https://raw.githubusercontent.com/MarcVitantonio/job-finder/main/Install%20Job%20Finder.cmd)**
-and double-click it. Or paste this into Windows PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/MarcVitantonio/job-finder/main/install.ps1 | iex
-```
+1. Download **[Job-Finder-Setup.zip](https://github.com/MarcVitantonio/job-finder/releases/latest/download/Job-Finder-Setup.zip)**.
+2. Right-click it, choose **Extract All**, and open the new folder.
+3. Double-click **Install Job Finder**. If Windows asks whether to run it, choose **Run**.
 
 It installs for the current user (no admin rights), adds Desktop and Start menu shortcuts, and opens the app.
 Updates install themselves when the app is opened. Remove it from Settings > Apps > Job Finder.

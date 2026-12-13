@@ -31,12 +31,25 @@ $manifest = [ordered]@{
 }
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'manifest.json'), ($manifest | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding($false)))
 
+# Setup zip for new installs: the installer, manifest and app files
+$stage = Join-Path $env:TEMP "JobFinder-setup-$Version"
+$zip   = Join-Path $env:TEMP 'Job-Finder-Setup.zip'
+Remove-Item $stage, $zip -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory "$stage\Job Finder Setup\app" | Out-Null
+foreach ($f in $files) { Copy-Item "app\$f" "$stage\Job Finder Setup\app\" }
+Copy-Item 'install.ps1', 'Install Job Finder.cmd', 'manifest.json' "$stage\Job Finder Setup\"
+Compress-Archive -Path "$stage\Job Finder Setup" -DestinationPath $zip
+
 git add -A
 git commit -q -m "Release $Version$(if ($Note) { ": $Note" })"
 git tag "v$Version"
 git push -q origin main --tags
 if ($LASTEXITCODE) { throw 'git push failed' }
+gh release create "v$Version" $zip --title "Job Finder $Version" --notes $(if ($Note) { $Note } else { "Version $Version" }) --latest | Out-Null
+if ($LASTEXITCODE) { throw 'creating the GitHub release failed' }
+Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 Write-Host "Published $Version." -ForegroundColor Green
+Write-Host 'New installs: https://github.com/MarcVitantonio/job-finder/releases/latest/download/Job-Finder-Setup.zip'
 
 # GitHub can take a few minutes to serve the new files; wait for it so you know it is live.
 Write-Host 'Waiting for GitHub to serve it' -NoNewline

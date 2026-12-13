@@ -5,7 +5,8 @@
 #     without errors, or nothing is changed;
 #   - the current version is kept in "previous" and put back if copying fails;
 #   - no internet, or a slow connection (5 seconds), just opens the current version.
-# Run with -Install (from install.ps1) to also create the shortcuts and the Settings > Apps entry.
+# Run with -Install (from install.ps1, with JOBFINDER_SOURCE set to the unzipped Setup folder)
+# to copy everything in and create the shortcuts and the Settings > Apps entry.
 param([switch]$Install, [switch]$NoStart)
 
 $ErrorActionPreference = 'Stop'
@@ -42,7 +43,8 @@ function Update-App($timeoutMs) {
   $manifestBytes = Get-Bytes ((Join-Url $Source 'manifest.json') + $bust) $timeoutMs
   $remote = [Text.Encoding]::UTF8.GetString($manifestBytes).TrimStart([char]0xFEFF) | ConvertFrom-Json
   $local = Read-LocalManifest
-  if ($local -and [version]$local.version -ge [version]$remote.version) { return $null }
+  # (the installer always copies everything, which also repairs a damaged install)
+  if (-not $Install -and $local -and [version]$local.version -ge [version]$remote.version) { return $null }
 
   $stage = Join-Path $env:TEMP ('JobFinder-update-' + [guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory $stage | Out-Null
@@ -138,7 +140,8 @@ catch {
 if ($Install) {
   Complete-Install
   if ($NoStart) { return }
-  # Open the app in its own window so the installer can close
+  # Open the app in its own window so the installer can close. From now on updates come from GitHub.
+  Remove-Item Env:JOBFINDER_SOURCE -ErrorAction SilentlyContinue
   Start-Process "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -WindowStyle Hidden -ArgumentList @(
     '-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-STA', '-File', "`"$AppDir\Launch.ps1`"")
   return
