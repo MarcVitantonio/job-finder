@@ -1,0 +1,60 @@
+JOB FINDER
+==========
+Searches live job sites of Columbus-area hospitals, healthcare, insurance and banking employers.
+
+START       Double-click "Job Finder" on the Desktop or in the Start menu.
+            Updates install themselves when it opens; the footer says when one was added.
+            Your keyword groups are kept in %APPDATA%\Job Finder and are never changed by updates.
+REMOVE      Settings > Apps > Job Finder > Uninstall.
+
+TWO WAYS TO SEARCH
+  Groups    Tick keyword groups on the left, click "Search groups".
+            A job is shown when its title contains one of the group's keywords.
+  Any words Type in "Search all jobs" at the top and press Enter.
+            Jobs with your words in the title come first; the rest are shown in gray.
+
+Double-click a job to open it on the employer's website.
+
+THE LIST
+  Click a column heading to sort; click again to reverse (a small arrow shows the order).
+  Employer, Location and Hours have a small menu: sort, or tick the ones to show
+  (e.g. only OhioHealth and CareSource). A blue funnel means that column is filtered;
+  "Show all" clears it. A new search clears all filters.
+  Green dot = new since the last search.
+  Jobs that require living or holding a license outside Ohio are left out automatically;
+  the footer says how many (point at it to see which).
+
+KEYWORD GROUPS
+  Open/close a group by clicking its name; its checkbox turns it on or off.
+  Add       Click "+ Add keyword" at the end of a group, type, press Enter.
+            The next empty line opens so you can keep going; Esc when done.
+            Several at once with commas:  scheduler, front desk
+  Exclude   Start with a minus to hide titles containing it:  -nurse
+  New group Click "+ New group" at the bottom of the list.
+  Rename    Point at a group or keyword and click the pencil (or F2, or double-click a keyword).
+  Delete    Point at it and click the trash can (or the Delete key).
+  Right-click anything for the same options.  Changes save automatically.
+
+RESULTS     "Show" filters appear after a search; they only narrow the list (they do not search):
+            Remote only   remote or hybrid jobs only, with how many there are
+            New only      jobs added since the last search (green dot), with how many
+            Globe     Sources: see and choose the job sites searched, open any site
+            Arrow     Export the list for Excel
+
+SOURCES
+  Hospitals:  Ohio State Wexner, OhioHealth, Nationwide Children's, Mount Carmel
+  Healthcare: Cardinal Health, CoverMyMeds / McKesson, CareSource
+  Insurance:  Nationwide, Encova      Banking: Huntington, JPMorgan Chase (Columbus jobs)
+
+STARTING GROUPS
+  On:   Technology leadership, Data & reporting, Project & program, Business analysis
+  Off:  Tech & IT (broad), Hospital support   (tick to include them)
+  A full search of the four "on" groups takes about 2 minutes.
+
+FILES       keywords.json   your groups and source choices (delete it to start over)
+            seen-jobs.txt   remembers jobs already seen, so new ones can be marked
+            Keep all files in this folder together.
+
+IF IT WON'T START
+            If the files came by email or download, Windows may block them:
+            right-click "Hospital Job Finder.ps1" > Properties > tick "Unblock" > OK.

@@ -1,0 +1,5 @@
+app/keywords.json
+app/seen-jobs.txt
+app/update-log.txt
+app/previous/
+*.tmp
