@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.1",
-    "published":  "2026-12-13",
-    "notes":  "New installer",
+    "version":  "1.0.2",
+    "published":  "2026-12-29",
+    "notes":  "Green dots now mark only recently posted jobs",
     "files":  [
                   {
                       "name":  "Job Finder.ps1",
-                      "sha256":  "540c31175caf0844d627f6908c86e1286646723049f141a3b988d0ffb48d1543"
+                      "sha256":  "c3c4a5d97641c2f392ed12802c6a432125581a5284f245ae94cd67a0ba64577c"
                   },
                   {
                       "name":  "Launch.ps1",
@@ -17,7 +17,7 @@
                   },
                   {
                       "name":  "READ ME.txt",
-                      "sha256":  "6814546d60a8dc00764bdb39b7b07f42760cac469ddf6dd6a678b3fce58e7bd2"
+                      "sha256":  "fe2eafa18819ffd6de11b81b4b1ca89e33394371b9195d1bd578013094fdec04"
                   },
                   {
                       "name":  "JobFinder.ico",
