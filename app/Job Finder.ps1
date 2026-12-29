@@ -88,8 +88,9 @@ function Read-Config {
   $cfg = $null
   if (Test-Path $ConfigFile) { try { $cfg = Get-Content $ConfigFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $cfg = $null } }
   $groups = @()
-  if ($cfg -and $cfg.groups) {
-    foreach ($g in @($cfg.groups)) {
+  # An empty list is kept (every group was deleted); defaults are only for a missing or unreadable file.
+  if ($cfg -and $null -ne $cfg.groups) {
+    foreach ($g in @($cfg.groups | Where-Object { $_.name })) {
       $groups += @{ name = [string]$g.name; on = [bool]$g.on
         keywords = @(@($g.keywords) | Where-Object { $_ } | ForEach-Object { if ($_ -is [string]) { $_ } else { [string]$_.text } }) }
     }
@@ -104,7 +105,7 @@ function Read-Config {
 
 function Write-Config($groups, $employersOff) {
   $obj = [ordered]@{
-    groups = [object[]]@($groups | ForEach-Object {
+    groups = [object[]]@($groups | Where-Object { $_ } | ForEach-Object {
       [ordered]@{ name = $_.name; on = $_.on; keywords = [object[]]@($_.keywords) } })
     employersOff = [object[]]@($employersOff)
   }
@@ -213,6 +214,15 @@ function Get-DaysAgo($posted) {
   return 99
 }
 
+# How many days back a job may be posted and still count as new: a week, or back to the last search
+# if that is longer ago. $SeenFile is rewritten by every search, so its date is the last search date.
+# Stops at 29 because the sites only say "30+ days" beyond that.
+function Get-NewDays {
+  if (-not (Test-Path $SeenFile)) { return 7 }
+  $since = ((Get-Date).Date - (Get-Item $SeenFile).LastWriteTime.Date).Days + 1
+  [Math]::Min(29, [Math]::Max(7, $since))
+}
+
 # "analyst" matches Analyst, Analysts; short words like "IT" must match as a whole word.
 function ConvertTo-TitleRegex($words) {
   $parts = @($words | Where-Object { $_ } | ForEach-Object {
@@ -233,7 +243,7 @@ function Format-Place($s) {
 function Start-JobSearch($chosenPortals, $groups, $raw) {
   $S.Errors = @{}; $S.Found = @{}; $S.Raw = $raw; $S.OutOfState = 0; $S.OutOfStateList = New-Object System.Collections.ArrayList
   $S.Groups = @($groups | ForEach-Object { @{ Name = $_.name; Inc = (ConvertTo-TitleRegex $_.include); Exc = (ConvertTo-TitleRegex $_.exclude) } } | Where-Object { $_.Inc })
-  $S.Seen = @{}; $S.FirstRun = -not (Test-Path $SeenFile)
+  $S.Seen = @{}; $S.FirstRun = -not (Test-Path $SeenFile); $S.NewDays = Get-NewDays
   if (-not $S.FirstRun) { Get-Content $SeenFile | ForEach-Object { $S.Seen[$_] = $true } }
   $terms = @($groups | ForEach-Object { $_.include }) | Where-Object { $_ } | Sort-Object -Unique
   $pages = $MaxPagesPerSearch
@@ -304,8 +314,9 @@ function Add-Jobs($task, $jobs) {
     $S.Found[$key] = $true
     $where = "$title $loc"
     $remote = if ($task.Scope.Remote -or $where -match 'remote|work from home|work at home|wfh|virtual|telecommut') { 'Remote' } elseif ($where -match 'hybrid') { 'Hybrid' } else { '' }
-    $new = if (-not $S.FirstRun -and -not $S.Seen.ContainsKey($key)) { 'NEW' } else { '' }
     $days = Get-DaysAgo $j.postedOn
+    # New = not in an earlier search, and posted recently (no posted date, 99, never counts)
+    $new = if (-not $S.FirstRun -and -not $S.Seen.ContainsKey($key) -and $days -le $S.NewDays) { 'NEW' } else { '' }
     $posted = switch ($days) { 0 { 'Today' } 1 { 'Yesterday' } 99 { '' } default { if ($days -ge 30) { '30+ days' } else { "$days days" } } }
     [void]$table.Rows.Add($new, $title, $p.Name, (Format-Place $loc), [string]$j.timeType, $posted, $days, $remote, $match,
       ((Get-JobBase $p) + $j.externalPath))
@@ -447,7 +458,7 @@ $tips.SetToolTip($rawBox, 'Search every site for any words, then press Enter')
 $showLbl = New-Object System.Windows.Forms.Label
 $showLbl.Text = 'Show'; $showLbl.ForeColor = $muted; $showLbl.AutoSize = $true; $showLbl.Location = New-Object System.Drawing.Point(358, 30); $showLbl.Visible = $false
 $remoteOnly = New-Chip 'Remote only' 'Show only remote or hybrid jobs in the list below'; $remoteOnly.Location = New-Object System.Drawing.Point(356, 22)
-$newOnly    = New-Chip 'New only' 'Show only jobs added since your last search'; $newOnly.Location = New-Object System.Drawing.Point(470, 22)
+$newOnly    = New-Chip 'New only' 'Show only recently posted jobs you have not seen before'; $newOnly.Location = New-Object System.Drawing.Point(470, 22)
 $btnSources = New-IconButton 0xE774 'Sources' 'White'      # globe
 $btnExport  = New-IconButton 0xE896 'Export for Excel' 'White'   # download
 $btnSources.Top = 22; $btnExport.Top = 22
@@ -787,7 +798,7 @@ function Set-Chips($ready) {
     if (-not $chip.Enabled) { $chip.Checked = $false }
   }
   $showLbl.Visible = [bool]$ready
-  $tips.SetToolTip($newOnly, $(if ($ready -and $S.FirstRun) { 'New jobs are marked from your next search on' } else { 'Show only jobs added since your last search' }))
+  $tips.SetToolTip($newOnly, $(if ($ready -and $S.FirstRun) { 'New jobs are marked from your next search on' } else { 'Show only recently posted jobs you have not seen before' }))
   $bar1.PerformLayout()
 }
 

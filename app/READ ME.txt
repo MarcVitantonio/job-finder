@@ -20,7 +20,8 @@ THE LIST
   Employer, Location and Hours have a small menu: sort, or tick the ones to show
   (e.g. only OhioHealth and CareSource). A blue funnel means that column is filtered;
   "Show all" clears it. A new search clears all filters.
-  Green dot = new since the last search.
+  Green dot = new: not in any earlier search, and posted in the last week
+  (or since your last search, if that was longer ago).
   Jobs that require living or holding a license outside Ohio are left out automatically;
   the footer says how many (point at it to see which).
 
@@ -37,7 +38,7 @@ KEYWORD GROUPS
 
 RESULTS     "Show" filters appear after a search; they only narrow the list (they do not search):
             Remote only   remote or hybrid jobs only, with how many there are
-            New only      jobs added since the last search (green dot), with how many
+            New only      new jobs only (green dot), with how many
             Globe     Sources: see and choose the job sites searched, open any site
             Arrow     Export the list for Excel
 
@@ -53,8 +54,9 @@ STARTING GROUPS
 
 FILES       keywords.json   your groups and source choices (delete it to start over)
             seen-jobs.txt   remembers jobs already seen, so new ones can be marked
-            Keep all files in this folder together.
+            Both are in %APPDATA%\Job Finder.
 
 IF IT WON'T START
-            If the files came by email or download, Windows may block them:
-            right-click "Hospital Job Finder.ps1" > Properties > tick "Unblock" > OK.
+            Restart the PC and open "Job Finder" from the Desktop or Start menu again.
+            Still stuck? Run "Install Job Finder" again from the unzipped Setup folder.
+            That repairs the app and keeps your keyword groups.
